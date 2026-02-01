@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>For Juheb ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffe6ec, #fff1f5);
+      height: 100vh;
+      overflow: hidden;
+    }
+    .page {
+      height: 100vh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 20px;
+      transition: transform 0.8s ease;
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      color: #b30047;
+      margin-bottom: 10px;
+    }
+    p { color:#444; font-size:1.1rem; max-width:500px; margin:10px 0; }
+    .heart { font-size:2rem; margin:15px 0; animation:pulse 1.5s infinite; }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+    button {
+      margin-top: 20px;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 25px;
+      background: #ff4d79;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover { background: #e6005c; }
+    /* PAGE 2 */
+    .gallery {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .gallery img {
+      width: 150px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    }
+    .container {
+      display: flex;
+      width: 200%;
+      height: 100vh;
+    }
+    .show-second { transform: translateX(-50%); }
+  </style>
+</head>
+
+<body>
+
+<div class="container" id="container">
+
+  <!-- PAGE 1 -->
+  <div class="page">
+    <h1>Juheb ❤️</h1>
+    <p>From random laughs to quiet moments,<br>you’ve become my favorite part of every day.</p>
+    <p>With you, everything feels warmer,<br>softer, and a little more magical.</p>
+    <div class="heart">💖</div>
+    <p><strong>Will you be my Valentine?</strong></p>
+    <button onclick="goToSecondPage()">Yes, tell me more 💕</button>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="page">
+    <h1>14th February ✨</h1>
+    <p>So… keep this day free for me 🥰  
+       I’ve planned a special date for us — just you, me, and a lot of love.</p>
+    <p>Let’s make memories we’ll smile about every time we look back at this day.</p>
+
+    <div class="gallery">
+      <img src="img1.jpg" alt="Us">
+      <img src="img2.jpg" alt="Us">
+      <img src="img3.jpg" alt="Us">
+    </div>
+
+    <div class="heart">💘</div>
+
+    <button onclick="toggleMusic()" style="margin-top:15px; background:#ffb3c6;">🔊 Play/Pause Music</button>
+  </div>
+
+</div>
+
+<!-- Background Music -->
+<audio id="bg-music" autoplay loop>
+  <source src="love-song.mp3" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
+
+<script>
+function goToSecondPage() {
+  document.getElementById("container").classList.add("show-second");
+}
+function toggleMusic() {
+  const music = document.getElementById("bg-music");
+  if (music.paused) music.play(); else music.pause();
+}
+
+// Soft fade-in music
+window.onload = () => {
+  const music = document.getElementById("bg-music");
+  music.volume = 0;
+  music.play();
+  let vol = 0;
+  const fade = setInterval(() => {
+    if(vol < 1){ vol += 0.01; music.volume = vol; }
+    else clearInterval(fade);
+  }, 100);
+};
+</script>
+
+</body>
+</html>
